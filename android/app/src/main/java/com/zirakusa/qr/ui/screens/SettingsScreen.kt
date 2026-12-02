@@ -1,6 +1,5 @@
 package com.zirakusa.qr.ui.screens
 
-import com.zirakusa.qr.IconCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,17 +21,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zirakusa.qr.BuildConfig
 import com.zirakusa.qr.R
 import com.zirakusa.qr.mcp.McpMode
 import com.zirakusa.qr.mcp.RelayLink
 import com.zirakusa.qr.ui.Page
 import com.zirakusa.qr.ui.QrState
 import com.zirakusa.qr.ui.theme.QrColors
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.zirakusa.familia.ui.FamiliaPage
+import com.zirakusa.familia.ui.FamiliaPageScreen
+import com.zirakusa.familia.ui.FamiliaSettingsRows
+import com.zirakusa.familia.ui.FamiliaMcp
 
-/** «Ajustes»: reading (barcodes, vibrate, sound, copy, continuous, confirm, camera), history, Modo MCP, Temas, privacy and version. */
+/**
+ * «Ajustes»: the app's own options, then the family's settings from Stone (module `familia`): Temas y personalización,
+ * Pantalla inmersiva, Idioma, Modo MCP (opens Arka), Opiniones y sugerencias and Sobre QR.
+ */
 @Composable fun SettingsScreen(state: QrState, toast: (String) -> Unit, openArka: () -> Unit = {}) {
-    var privacy by remember { mutableStateOf(false) }
+    var page by rememberSaveable { mutableStateOf<FamiliaPage?>(null) }
+    page?.let { shown ->
+        FamiliaPageScreen(shown, { page = it }) { AppLook(state.themeMode, state.accent, state::changeTheme, state::changeAccent) }
+        return
+    }
     var clearing by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(QrColors.Background).systemBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -66,23 +76,13 @@ import com.zirakusa.qr.ui.theme.QrColors
             Divider()
             Item(stringResource(R.string.clear_history), stringResource(R.string.clear_history_hint), onClick = { clearing = true })
         }
-        Group {
-            val status = when {
-                !McpMode.remote -> stringResource(R.string.mcp_status_off)
-                McpMode.state == RelayLink.State.ONLINE -> stringResource(R.string.mcp_online)
-                McpMode.state == RelayLink.State.CONNECTING -> stringResource(R.string.mcp_connecting)
-                else -> stringResource(R.string.mcp_offline)
-            }
-            Item(stringResource(R.string.mcp_title), "$status · ${stringResource(R.string.mcp_settings_hint)}", onClick = openArka)
+        val status = when {
+            !McpMode.remote -> stringResource(R.string.mcp_status_off)
+            McpMode.state == RelayLink.State.ONLINE -> stringResource(R.string.mcp_online)
+            McpMode.state == RelayLink.State.CONNECTING -> stringResource(R.string.mcp_connecting)
+            else -> stringResource(R.string.mcp_offline)
         }
-        IconCard(QrColors.Card, QrColors.Text, QrColors.Muted, QrColors.Accent)
-        ThemeCard(state.themeMode, state.accent, state::changeTheme, state::changeAccent)
-        Caption(stringResource(R.string.about))
-        Group {
-            Item(stringResource(R.string.privacy), null) { privacy = true }
-            Divider()
-            Item(stringResource(R.string.version_title), BuildConfig.VERSION_NAME, onClick = null)
-        }
+        FamiliaSettingsRows({ page = it }, FamiliaMcp(McpMode.remote, status, openArka))
         Text("", Modifier.padding(bottom = 16.dp))
     }
     val res = androidx.compose.ui.platform.LocalResources.current
@@ -90,6 +90,4 @@ import com.zirakusa.qr.ui.theme.QrColors
         confirmButton = { TextButton({ clearing = false; val n = state.clearHistory(); toast(res.getQuantityString(R.plurals.cleared, n, n)) }) {
             Text(stringResource(R.string.delete), color = QrColors.Danger) } },
         dismissButton = { TextButton({ clearing = false }) { Text(stringResource(R.string.cancel), color = QrColors.Text) } })
-    if (privacy) AlertDialog({ privacy = false }, confirmButton = { TextButton({ privacy = false }) { Text(stringResource(R.string.done), color = QrColors.AccentText) } },
-        title = { Text(stringResource(R.string.privacy)) }, text = { Text(stringResource(R.string.privacy_text)) })
 }

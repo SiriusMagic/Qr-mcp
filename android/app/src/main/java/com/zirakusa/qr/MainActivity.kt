@@ -39,9 +39,14 @@ import com.zirakusa.qr.ui.theme.QrTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import android.content.Context
+import com.zirakusa.familia.Languages
 
 /** Creates the state, asks for the camera, reads pictures, takes shared text, exports and imports, and does what the screens ask. */
 class MainActivity : ComponentActivity() {
+    /** Ajustes › Idioma (family module, as in Stone). */
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Languages.wrap(newBase))
+
     private lateinit var state: QrState
     private lateinit var openers: Openers
     private lateinit var feedback: Feedback
