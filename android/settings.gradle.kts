@@ -5,3 +5,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "QR"
 include(":app")
+include(":familia")
