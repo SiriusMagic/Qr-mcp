@@ -2,8 +2,6 @@ package com.zirakusa.qr
 
 import androidx.compose.ui.graphics.asImageBitmap
 import android.Manifest
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
