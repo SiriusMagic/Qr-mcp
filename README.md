@@ -19,14 +19,14 @@ historial y crear códigos** por MCP.
 - **Crear:** Texto, Enlace, Wi‑Fi (WPA/WEP/abierta, oculta), Contacto, Teléfono, Correo y SMS, con el código dibujado al
   escribir y «Guardar y compartir».
 - **Historial:** buscar sin acentos; Todos, Leídos, Creados y Favoritos. Hasta 500 (los favoritos no se borran solos).
-- **Ajustes:** códigos de barras, vibrar, guardar historial, borrar historial, **Modo MCP**, Temas, privacidad y versión.
-- **Modo MCP:** `qr_history`, `qr_item`, `qr_parse`, `qr_make` (devuelve la imagen PNG) y, con token de lectura y
+- **Ajustes:** códigos de barras, vibrar, guardar historial, borrar historial, **Conexión IPC con Gateway Hub**, Temas, privacidad y versión.
+- **Herramientas para Arka (IPC firmado):** `qr_history`, `qr_item`, `qr_parse`, `qr_make` (devuelve la imagen PNG) y, con token de lectura y
   escritura, `qr_create` y `qr_delete`. Tokens `qrc_…`; módulo `qr_` para Gateway Hub. La IA **no** usa la cámara ni
   abre enlaces, y nunca ve contraseñas de Wi‑Fi.
 - **Resumen para Inicio:** «Códigos recientes» (los de esta semana) en la pantalla «Hoy» de Inicio.
-- Sin anuncios ni estadísticas; internet solo para el Modo MCP (apagado de fábrica).
+- Sin anuncios ni estadísticas; sin permiso de internet.
 
-APK: [`android/QR-0.1.0.apk`](android/QR-0.1.0.apk) (`com.zirakusa.qr`, firmado como el resto de la familia y Gateway Hub).
+APK: [`android/QR-0.7.0.apk`](android/QR-0.7.0.apk) (`com.zirakusa.qr`, firmado como el resto de la familia y Gateway Hub).
 
 ## Compilar y probar
 

@@ -4,8 +4,6 @@
     <!-- «Compartir un contacto»: only if Android asks for it to read the one contact the person picked. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
-    <!-- Modo MCP through the relay, only when the user turns it on (off by default). -->
-    <uses-permission android:name="android.permission.INTERNET" />
     <!-- A short buzz when a code is read (Ajustes › Vibrar). -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- «Redireccionar a Hub»: only apps signed with the same key (Gateway Hub) get this permission. -->

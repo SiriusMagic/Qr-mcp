@@ -8,7 +8,7 @@ Carpeta = package (`android/app/src/main/java/com/zirakusa/qr/`):
 | `ui/` | `QrState` (único dueño del estado: pestaña, página, historial, el código mostrado, el que espera «Usar» (`Pending`, `Step`), la nota del escaneo continuo, el formulario de «Crear» (QR o código de barras), `prefill` para texto compartido o del portapapeles, y ajustes) y `QrApp` (barra Escanear · Crear · Historial · Ajustes, páginas encima; `AppActions`). |
 | `ui/screens/` | `ScanScreen` y `ScanParts` (tarjeta «Usar código», nota del escaneo continuo), `CreateScreen` y `CreateFields` (campos, evento, código de barras y sus avisos), `HistoryScreen` (menú Exportar · Importar · Borrar todo), `ResultScreen` (campos, acción y botones), `LinkCard` (sitio real y avisos, `Amber`), `SettingsScreen` (igual que en las apps hermanas), `Parts` (`QrImage`, `BarImage`, iconos), `Chrome` y `SettingsParts`. Solo pintan y avisan. |
 | `ui/theme/` | `Theme`: `ThemeMode` (Sistema, Claro, Oscuro, Negro de fábrica), `Accent` (azul de fábrica…) y `QrColors`. El QR se dibuja siempre negro sobre blanco. |
-| `mcp/` | Modo MCP, controlado por Arka (`HubLink`: `link`, `connect`, `disconnect`, `status`, `tool`): `Tokens` (`qrc_…`, cifrados con `SecretBox`), `QrTools` (`qr_history`, `qr_item`, `qr_parse`, `qr_make`; también eventos; con escritura `qr_create`, `qr_delete`; a través de `QrData`; `ToolOutput` lleva la imagen PNG), `McpHandler`, `RelayLink` (relay de Stone), `McpMode` (`LiveData`) y `HubLink` (módulo `qr_`). |
+| `mcp/` | Herramientas para Arka por IPC firmado (`HubLinkProvider` sobre `familia` › hub, `FAMILIA.md` §3; `McpMode` las responde): `Tokens` (`qrc_…`, cifrados con), `QrTools` (`qr_history`, `qr_item`, `qr_parse`, `qr_make`; también eventos; con escritura `qr_create`, `qr_delete`; a través de `QrData`; `ToolOutput` lleva la imagen PNG), `McpHandler`, `McpMode` (`LiveData`) y `HubLinkProvider` (módulo `qr_`). |
 | `ArtCard.kt` | Las imágenes de «Compartir un contacto»: el QR clásico y la tarjeta «Arbolito» (árbol 3D dibujado con `Canvas`), cada una leída de nuevo con ZXing (`verify`, entera y a la mitad) antes de mostrarse. `ContactReader.kt` lee solo el contacto elegido en el selector de Android. `ui/ContactShare.kt` es su estado y `ui/screens/ShareContactScreen.kt` + `ShareContactParts.kt` sus pantallas. |
 | `Camera.kt` | `CameraView`: CameraX, trasera o frontal (vista previa y análisis del último fotograma en un hilo) → `Codes.readFrame`. |
 | `Openers.kt` | Lo que hace cada botón: abrir enlace, marcar, correo, SMS, añadir contacto, mapa, Wi‑Fi (hoja «Guardar red» de Android 11+), copiar, compartir PNG (`FileProvider`, solo `cache/share`) y guardar en Imágenes › QR, «Añadir al calendario», leer el portapapeles y escribir o leer el CSV que el usuario elige. |
@@ -23,7 +23,7 @@ Reglas:
 
 ## Ajustes compartidos (módulo `familia/`)
 `android/familia` trae los Ajustes que toda la familia copia de Stone: Temas y personalización (`LookPage`: vista previa,
-tema, acento con «Mío», tamaño de letra, icono), Pantalla inmersiva, Idioma, Modo MCP, Opiniones y sugerencias (con
+tema, acento con «Mío», tamaño de letra, icono), Pantalla inmersiva, Idioma, Conexión IPC con Gateway Hub, Opiniones y sugerencias (con
 «Agitar para reportar» y captura) y «Sobre QR». El tema de la app lo envuelve con `FamiliaHost` y le pasa sus colores;
 Ajustes pinta `FamiliaSettingsRows` y abre `FamiliaPageScreen`. **No se edita aquí**: el original vive en Inicio
 (`laucher-mcp/android/familia`) y se copia con `python3 tools/sync_familia.py`. Sus pruebas corren con

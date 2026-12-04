@@ -120,9 +120,6 @@
     <string name="summary_title">Códigos recientes</string>
     <string name="summary_empty">No hay códigos esta semana</string>
     <string name="summary_permission">Resumen para Inicio</string>
-    <string name="mcp_online">Conectado a internet</string>
-    <string name="mcp_connecting">Conectando…</string>
-    <string name="mcp_offline">Sin conexión</string>
     <string name="hub_link_permission">Vincular con Gateway Hub</string>
     <string name="mcp_status_off">Apagado</string>
     <plurals name="cleared">

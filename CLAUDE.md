@@ -13,10 +13,9 @@
 - Contactos: solo se lee el que la persona elige en el selector de Android, solo para «Compartir un contacto»; nunca va
   al historial, a internet ni por MCP. Compartir pregunta antes; guardar uno escaneado pide confirmar y abre el formulario
   de Android. La tarjeta «Arbolito» nunca tapa el QR y se comprueba leyéndola (`ArtCard.verify`); si falla, QR clásico.
-- Privacidad: historial y ajustes viven solo en el teléfono (fuera de copias). Nada sale salvo por el Modo MCP que el
-  usuario active; internet es solo para eso.
+- Privacidad: historial y ajustes viven solo en el teléfono (fuera de copias). Nada sale salvo a Arka por IPC firmado (`familia` › hub, `FAMILIA.md` §3) con el interruptor que la persona enciende; sin permiso de internet.
 - Cada herramienta MCP nueva lleva su prueba en `McpTest`: lista de herramientas, llamada correcta, argumentos malos y
-  «no encontrado». Las que cambian algo exigen token de lectura y escritura (`READ_ONLY` si no).
+  «no encontrado». Las que cambian algo exigen acceso de escritura (`READ_ONLY` si no).
 - Prohibido: `eval`, motores de scripts, SQL concatenado.
 - Firma: la de depuración del entorno, igual que el resto de la familia y Gateway Hub.
 - Cada función nueva llega con **su herramienta MCP y su intención en Arka** (o el motivo de no tenerla), y se anota en el mapa: `laucher-mcp/MCP-MAPA.md` (`FAMILIA.md` §13; `python3 tools/mcp_map.py`).
