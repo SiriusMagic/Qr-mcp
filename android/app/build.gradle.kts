@@ -12,11 +12,8 @@ android {
         applicationId = "com.zirakusa.qr"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.6.0"
-        // Modo MCP: the same public relay as the rest of the family (one device id per app). Empty = no MCP.
-        val relayUrl = (project.findProperty("qrRelayUrl") as String?).orEmpty().trimEnd('/')
-        buildConfigField("String", "RELAY_URL", "\"$relayUrl\"")
+        versionCode = 8
+        versionName = "0.7.0"
     }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
@@ -50,8 +47,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    // Modo MCP: WebSocket to the relay (same library and version as the rest of the family).
-    implementation("com.squareup.okhttp3:okhttp:5.3.2")
     // The camera (preview and frames to read). Reading and making codes is ZXing: pure Java, on the phone, no Google services.
     implementation("androidx.camera:camera-camera2:1.7.0")
     implementation("androidx.camera:camera-lifecycle:1.7.0")
