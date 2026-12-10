@@ -17,6 +17,8 @@ import com.zirakusa.qr.data.Security
 import com.zirakusa.qr.data.Settings
 import com.zirakusa.qr.data.Source
 import com.zirakusa.qr.data.Type
+import com.zirakusa.qr.data.ArtisticStyle
+import com.zirakusa.qr.data.BarStyle
 import com.zirakusa.qr.ui.theme.Accent
 import com.zirakusa.qr.ui.theme.ThemeMode
 
@@ -81,6 +83,10 @@ class QrState(kv: KeyValues, private val now: () -> Long = System::currentTimeMi
     var form by mutableStateOf(Form())
     /** «Código de barras» in «Crear»: the format being made, or null for QR. */
     var barFormat by mutableStateOf<BarFormat?>(null)
+    /** Artistic style for QR codes (null = classic). */
+    var artisticQrStyle by mutableStateOf<ArtisticStyle?>(null)
+    /** Artistic style for barcodes (null = classic). */
+    var artisticBarStyle by mutableStateOf<BarStyle?>(null)
     val draft get() = form.content(type)
     val problem get() = Payload.problem(draft)
     val barProblem get() = barFormat?.let { Barcodes.problem(it, form.code) }
