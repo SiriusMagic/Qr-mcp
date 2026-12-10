@@ -51,8 +51,6 @@ import com.zirakusa.qr.typeName
 import androidx.compose.material.icons.outlined.ViewWeek
 import com.zirakusa.qr.ui.theme.QrColors
 import com.zirakusa.qr.ui.ArtisticCodeHelper
-import androidx.compose.material3.Image
-import androidx.compose.ui.graphics.asImageBitmap
 import android.graphics.Bitmap
 
 @Composable fun PageTop(title: String, onBack: () -> Unit) = Row(Modifier.padding(vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -104,43 +102,49 @@ fun entryIcon(e: Entry): ImageVector = if (e.isBarcode()) Icons.Outlined.ViewWee
 /** A round tinted icon for a kind of code. */
 @Composable fun TypeBadge(t: Type, size: Dp = 44.dp) = Badge(typeIcon(t), size)
 
-/** QR code with artistic style applied. */
+/** QR code with artistic style applied (Canvas rendering). */
 @Composable fun ArtisticQrImage(text: String, style: ArtisticStyle?, modifier: Modifier = Modifier, side: Dp = 240.dp) {
     val grid = remember(text) { runCatching { Codes.encode(text) }.getOrNull() } ?: return
-    val bitmap = remember(text, style) {
-        val qrBitmap = Bitmap.createBitmap(side.value.toInt(), side.value.toInt(), Bitmap.Config.ARGB_8888)
-        val canvas = android.graphics.Canvas(qrBitmap)
-        canvas.drawColor(android.graphics.Color.WHITE)
-        val cell = side.value / grid.size
-        for (y in 0 until grid.size) for (x in 0 until grid.size) if (grid[x, y]) {
-            canvas.drawRect(x * cell, y * cell, (x + 1) * cell, (y + 1) * cell,
-                android.graphics.Paint().apply { color = android.graphics.Color.BLACK })
+    val label = stringResource(R.string.qr_picture)
+    val colors = remember(style) {
+        when (style) {
+            ArtisticStyle.LIQUID -> Pair(Color(0xFFFF6B35), Color(0xFFFFFFFC))
+            ArtisticStyle.CHROME -> Pair(Color(0xFF87CEEB), Color(0xFFF0F0FF))
+            ArtisticStyle.OBSIDIAN -> Pair(Color(0xFF8B0000), Color(0xFF1A1A23))
+            ArtisticStyle.AMBER -> Pair(Color(0xFFFF8C00), Color(0xFFFFE5B4))
+            ArtisticStyle.PEARL -> Pair(Color(0xFFFFB3BA), Color(0xFFFFE9E5))
+            else -> Pair(Color.Black, Color.White)
         }
-        ArtisticCodeHelper.applyQrStyle(qrBitmap, style)
     }
-    Box(modifier.size(side).clip(RoundedCornerShape(20.dp))) {
-        Image(bitmap.asImageBitmap(), contentDescription = stringResource(R.string.qr_picture), Modifier.size(side))
+    Box(modifier.size(side).clip(RoundedCornerShape(20.dp)).background(colors.second).semantics { contentDescription = label }) {
+        Canvas(Modifier.size(side)) {
+            val cell = size.width / grid.size
+            for (y in 0 until grid.size) for (x in 0 until grid.size) if (grid[x, y])
+                drawRect(colors.first, Offset(x * cell, y * cell), Size(cell + 0.5f, cell + 0.5f))
+        }
     }
 }
 
-/** Bar code with artistic style applied. */
+/** Bar code with artistic style applied (Canvas rendering). */
 @Composable fun ArtisticBarImage(text: String, format: BarFormat, style: BarStyle?, modifier: Modifier = Modifier, height: Dp = 120.dp) {
     val bars = remember(text, format) { Codes.bars(text, format) } ?: return
-    val bitmap = remember(text, format, style) {
-        val barBitmap = Bitmap.createBitmap(400, height.value.toInt(), Bitmap.Config.ARGB_8888)
-        val canvas = android.graphics.Canvas(barBitmap)
-        canvas.drawColor(android.graphics.Color.WHITE)
-        val cell = 400f / bars.size
-        for (x in 0 until bars.size) if (bars[x]) {
-            canvas.drawRect(x * cell, 0f, (x + 1) * cell, height.value,
-                android.graphics.Paint().apply { color = android.graphics.Color.BLACK })
+    val label = stringResource(R.string.barcode)
+    val colors = remember(style) {
+        when (style) {
+            BarStyle.LIQUID -> Pair(Color(0xFFFF6B35), Color(0xFFFFFFFC))
+            BarStyle.GLASS -> Pair(Color.Black, Color(0xFFFFFFFB))
+            BarStyle.NEON -> Pair(Color(0xFF00FF00), Color(0xFF000000))
+            BarStyle.METALLIC -> Pair(Color(0xFFD3D3D3), Color(0xFFFFFFFF))
+            BarStyle.CRYSTALLINE -> Pair(Color(0xFF6495ED), Color(0xFFE6E6FA))
+            else -> Pair(Color.Black, Color.White)
         }
-        ArtisticCodeHelper.applyBarcodeStyle(barBitmap, style)
     }
-    Column(modifier.clip(RoundedCornerShape(20.dp)).padding(vertical = 12.dp),
+    Column(modifier.clip(RoundedCornerShape(20.dp)).background(colors.second).padding(vertical = 12.dp).semantics { contentDescription = label },
         horizontalAlignment = Alignment.CenterHorizontally) {
-        Image(bitmap.asImageBitmap(), contentDescription = stringResource(R.string.barcode),
-            Modifier.fillMaxWidth().height(height))
+        Canvas(Modifier.fillMaxWidth().height(height)) {
+            val cell = size.width / bars.size
+            for (x in 0 until bars.size) if (bars[x]) drawRect(colors.first, Offset(x * cell, 0f), Size(cell + 0.5f, size.height))
+        }
         Text(text, Modifier.padding(top = 6.dp), color = QrColors.Text, fontSize = 16.sp, letterSpacing = 2.sp)
     }
 }

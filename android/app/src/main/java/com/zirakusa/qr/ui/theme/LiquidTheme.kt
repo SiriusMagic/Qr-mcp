@@ -1,6 +1,8 @@
 package com.zirakusa.qr.ui.theme
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 
 /** Liquid glass morphism material styles for the QR app. */

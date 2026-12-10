@@ -31,7 +31,7 @@ object ArtisticCodes {
         style: ArtisticStyle,
         tintColor: Int = 0xFF000000.toInt()
     ): Bitmap {
-        val output = qrBitmap.copy(qrBitmap.config, true)
+        val output = qrBitmap.copy(Bitmap.Config.ARGB_8888, true)
 
         return when (style) {
             ArtisticStyle.LIQUID -> applyLiquidEffect(output, tintColor)
@@ -48,13 +48,14 @@ object ArtisticCodes {
     }
 
     private fun applyLiquidEffect(bitmap: Bitmap, tintColor: Int): Bitmap {
-        val canvas = Canvas(bitmap)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
+        val canvas = Canvas(output)
         val paint = Paint().apply {
             alpha = 220
             color = tintColor
         }
-        canvas.drawRect(0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat(), paint)
-        return bitmap
+        canvas.drawRect(0f, 0f, output.width.toFloat(), output.height.toFloat(), paint)
+        return output
     }
 
     private fun applyFrostedEffect(bitmap: Bitmap): Bitmap {
@@ -72,7 +73,7 @@ object ArtisticCodes {
     }
 
     private fun applyChromeEffect(bitmap: Bitmap): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val pixels = IntArray(bitmap.width * bitmap.height)
         output.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
 
@@ -96,7 +97,7 @@ object ArtisticCodes {
     }
 
     private fun applyAmberEffect(bitmap: Bitmap): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val pixels = IntArray(bitmap.width * bitmap.height)
         output.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
 
@@ -125,7 +126,7 @@ object ArtisticCodes {
 
     private fun applyPixelatedEffect(bitmap: Bitmap): Bitmap {
         val pixelSize = 4
-        val output = Bitmap.createBitmap(bitmap.width, bitmap.height, bitmap.config)
+        val output = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
 
         for (x in 0 until bitmap.width step pixelSize) {
@@ -139,7 +140,7 @@ object ArtisticCodes {
     }
 
     private fun applyGradientEffect(bitmap: Bitmap, startColor: Int): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint().apply { alpha = 150 }
 
@@ -163,7 +164,7 @@ object ArtisticCodes {
     }
 
     private fun applyHolographicEffect(bitmap: Bitmap): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint()
 

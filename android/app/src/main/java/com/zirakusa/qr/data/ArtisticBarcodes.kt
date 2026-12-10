@@ -39,7 +39,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyLiquidBar(bitmap: Bitmap, color: Int): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint().apply {
             this.color = color
@@ -55,7 +55,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyGradientUpBar(bitmap: Bitmap, startColor: Int, endColor: Int): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint()
 
@@ -68,7 +68,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyGradientDownBar(bitmap: Bitmap, startColor: Int, endColor: Int): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint()
 
@@ -81,7 +81,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyGlassBar(bitmap: Bitmap): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint().apply {
             color = 0xFFFFFFFF.toInt()
@@ -97,7 +97,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyShadowBar(bitmap: Bitmap, color: Int): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
 
         val shadowPaint = Paint().apply {
@@ -113,7 +113,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyNeonBar(bitmap: Bitmap, neonColor: Int): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
 
         val paint = Paint().apply {
@@ -125,7 +125,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyMetallicBar(bitmap: Bitmap): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint()
 
@@ -143,7 +143,7 @@ object ArtisticBarcodes {
     }
 
     private fun applyCrystallineBar(bitmap: Bitmap, primaryColor: Int): Bitmap {
-        val output = bitmap.copy(bitmap.config, true)
+        val output = bitmap.copy(Bitmap.Config.ARGB_8888, true)
         val canvas = Canvas(output)
         val paint = Paint()
 
