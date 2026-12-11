@@ -4,7 +4,7 @@ Lector y creador de códigos QR y de barras para Android, en negro con acento az
 Calculadora, Notas, Filem, Brújula, Nivel, Reloj, Calendario e Inicio: tu IA (Claude, ChatGPT…) puede **leer tu
 historial y crear códigos** por MCP.
 
-## Estado (0.1.0)
+## Estado (0.7.0)
 
 - **Escanear:** la cámara a pantalla completa con un marco; lee QR, Data Matrix, Aztec, PDF417 y, si quieres, códigos de
   barras de productos y libros (EAN, UPC, Code 128…), también de lado. Linterna y **Desde imagen** (selector de fotos de
