@@ -1,4 +1,4 @@
-## Sin publicar
+# QR 0.7.1: estados y errores
 
 - **Historial vacío:** dice qué va ahí y trae «Escanear»; sin coincidencias, «Ver todos» quita la búsqueda y el filtro.
 - **Crear:** el error de cada campo (enlace, contraseña Wi‑Fi, teléfono, correo, fechas, código de barras) sale justo debajo
