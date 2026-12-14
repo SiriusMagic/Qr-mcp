@@ -1,3 +1,12 @@
+## Sin publicar
+
+- **Historial vacío:** dice qué va ahí y trae «Escanear»; sin coincidencias, «Ver todos» quita la búsqueda y el filtro.
+- **Crear:** el error de cada campo (enlace, contraseña Wi‑Fi, teléfono, correo, fechas, código de barras) sale justo debajo
+  de él en cuanto escribes; un campo vacío no es error todavía.
+- **Cámara que no abre:** en vez de quedarse en negro dice qué pasó, con «Reintentar» (y «Desde imagen» sigue disponible).
+- **Imagen sin código:** en vez de un aviso que se va, una tarjeta con «Elegir otra imagen» y «Volver».
+- Componentes compartidos de familia: pantalla vacía, silueta de carga, error con salida, error de campo y aviso sin conexión.
+
 # QR 0.7.0: conexión IPC con Gateway Hub
 
 - **Sin Modo MCP, relay ni tokens:** las herramientas de QR solo llegan a **Arka (Gateway Hub)** por IPC nativo de

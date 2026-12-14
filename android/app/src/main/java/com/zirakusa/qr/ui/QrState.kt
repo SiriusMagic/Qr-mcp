@@ -1,6 +1,7 @@
 package com.zirakusa.qr.ui
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.zirakusa.qr.data.BarFormat
@@ -84,12 +85,32 @@ class QrState(kv: KeyValues, private val now: () -> Long = System::currentTimeMi
     val draft get() = form.content(type)
     val problem get() = Payload.problem(draft)
     val barProblem get() = barFormat?.let { Barcodes.problem(it, form.code) }
+    /**
+     * The problem to say under the field [spot] of «Crear»: only that field's, and only once something is typed in it
+     * (an empty field is not an error yet).
+     */
+    fun problemAt(spot: Payload.Spot): Payload.Problem? = problem?.takeIf { Payload.spot(it) == spot && typed(spot).isNotBlank() }
+    private fun typed(spot: Payload.Spot) = when (spot) {
+        Payload.Spot.URL -> form.url; Payload.Spot.PASSWORD -> form.password; Payload.Spot.PHONE -> form.phone
+        Payload.Spot.EMAIL -> form.email; Payload.Spot.START -> form.start; Payload.Spot.END -> form.end
+    }
+    /** The bar code's problem under its field, once something is typed. */
+    val barFieldProblem get() = barProblem?.takeIf { it != Barcodes.Problem.EMPTY && form.code.isNotBlank() }
+    /** A problem of «Crear» is already said under its field (the code area then only points to it). */
+    val problemUnderField get() = if (barFormat != null) barFieldProblem != null else Payload.spot(problem)?.let { problemAt(it) } != null
     /** The text of the code being made, or null while the form is not ready. */
     val draftText get() = barFormat?.let { f -> if (barProblem == null) Barcodes.normalize(f, form.code) else null }
         ?: if (barFormat == null && problem == null) Payload.build(draft) else null
 
     var torch by mutableStateOf(false)
     var cameraAllowed by mutableStateOf(false)
+    /** The camera would not open (another app has it, it is broken): the scan screen says so, with Reintentar. */
+    var cameraFailed by mutableStateOf(false)
+    /** Goes up with each «Reintentar», so the camera is opened again. */
+    var cameraAttempt by mutableIntStateOf(0); private set
+    fun retryCamera() { cameraFailed = false; cameraAttempt++ }
+    /** The picture chosen in «Desde imagen» had no code: said on the scan screen, with «Elegir otra imagen». */
+    var noCodeInImage by mutableStateOf(false)
     var pending by mutableStateOf<Pending?>(null); private set
     /** The last code noted by «Escaneo continuo» (a short note over the camera). */
     var quick by mutableStateOf<Entry?>(null)

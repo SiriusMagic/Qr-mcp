@@ -32,21 +32,24 @@ import java.util.concurrent.Executors
  * The back (or, in Ajustes, the front) camera with its preview; each frame's brightness goes to [Codes.readFrame] on one worker thread (the
  * newest frame only). Frames are read only while [active] and never kept: nothing is saved or sent.
  */
-@Composable fun CameraView(modifier: Modifier, active: Boolean, torch: Boolean, barcodes: Boolean, front: Boolean, onRead: (Read) -> Unit) {
+@Composable fun CameraView(modifier: Modifier, active: Boolean, torch: Boolean, barcodes: Boolean, front: Boolean, attempt: Int = 0,
+    onFailed: () -> Unit = {}, onRead: (Read) -> Unit) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val preview = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
     val reading by rememberUpdatedState(active)
     val withBarcodes by rememberUpdatedState(barcodes)
     val found by rememberUpdatedState(onRead)
+    val failed by rememberUpdatedState(onFailed)
     var camera by remember { mutableStateOf<Camera?>(null) }
-    DisposableEffect(owner, front) {
+    // [attempt] goes up with «Reintentar»: the camera is opened again.
+    DisposableEffect(owner, front, attempt) {
         val worker = Executors.newSingleThreadExecutor()
         val main = Handler(Looper.getMainLooper())
         val future = ProcessCameraProvider.getInstance(context)
         var provider: ProcessCameraProvider? = null
         future.addListener({
-            val p = runCatching { future.get() }.getOrNull() ?: return@addListener
+            val p = runCatching { future.get() }.getOrNull() ?: run { failed(); return@addListener }
             provider = p
             val show = Preview.Builder().build().also { it.surfaceProvider = preview.surfaceProvider }
             val analysis = ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
@@ -68,7 +71,7 @@ import java.util.concurrent.Executors
             // «Cámara: frontal» when the phone has one; otherwise the back camera.
             val selector = if (front && runCatching { p.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA) }.getOrDefault(false))
                 CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
-            runCatching { p.unbindAll(); camera = p.bindToLifecycle(owner, selector, show, analysis) }
+            runCatching { p.unbindAll(); camera = p.bindToLifecycle(owner, selector, show, analysis) }.onFailure { failed() }
         }, ContextCompat.getMainExecutor(context))
         onDispose { provider?.unbindAll(); camera = null; worker.shutdown() }
     }

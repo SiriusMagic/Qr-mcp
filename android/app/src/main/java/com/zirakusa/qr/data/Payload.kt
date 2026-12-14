@@ -131,6 +131,20 @@ object Payload {
 
     enum class Problem { EMPTY, TOO_LONG, BAD_LINK, WIFI_PASSWORD, BAD_NUMBER, BAD_EMAIL, BAD_DATE, BAD_END }
 
+    /** The field of «Crear» a [Problem] belongs to, so it is said right under it. */
+    enum class Spot { URL, PASSWORD, PHONE, EMAIL, START, END }
+
+    /** Where [problem] is said: its field, or null for the code as a whole (empty, too long). */
+    fun spot(problem: Problem?): Spot? = when (problem) {
+        Problem.BAD_LINK -> Spot.URL
+        Problem.WIFI_PASSWORD -> Spot.PASSWORD
+        Problem.BAD_NUMBER -> Spot.PHONE
+        Problem.BAD_EMAIL -> Spot.EMAIL
+        Problem.BAD_DATE -> Spot.START
+        Problem.BAD_END -> Spot.END
+        Problem.EMPTY, Problem.TOO_LONG, null -> null
+    }
+
     /** A short line for lists: the network, the name, the link… */
     fun title(content: Content): String = when (content) {
         is Content.Text -> content.text.lineSequence().firstOrNull { it.isNotBlank() }.orEmpty().trim().take(80)
