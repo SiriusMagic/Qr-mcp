@@ -222,4 +222,12 @@
         <item quantity="one">%1$d byte</item>
         <item quantity="other">%1$d bytes</item>
     </plurals>
+    <string name="history_empty_title">No codes yet</string>
+    <string name="nothing_found_text">Try another word or see all codes.</string>
+    <string name="show_all">See all</string>
+    <string name="camera_failed_title">Couldn\'t open the camera</string>
+    <string name="camera_failed_text">Another app may be using it. Close it and try again, or read a code from a picture.</string>
+    <string name="no_code_text">Pick a photo where the whole code is sharp and well lit.</string>
+    <string name="pick_other_image">Pick another picture</string>
+    <string name="p_fix_field">Fix what the field above says.</string>
 </resources>

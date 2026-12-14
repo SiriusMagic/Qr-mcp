@@ -7,9 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -18,6 +20,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,6 +54,21 @@ import kotlinx.coroutines.delay
         }
     }
 }
+
+/**
+ * Something failed while scanning (the camera would not open, a picture with no code): what happened, in the card
+ * style of the scan screen, with the way forward ([action]) and, when given, «Volver» ([onBack]).
+ */
+@Composable fun ScanProblem(icon: ImageVector, title: String, text: String, action: String, onAction: () -> Unit, modifier: Modifier,
+    onBack: (() -> Unit)? = null) =
+    Column(modifier.padding(24.dp).clip(RoundedCornerShape(28.dp)).background(QrColors.Card).semantics { liveRegion = LiveRegionMode.Polite }
+        .padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Icon(icon, null, Modifier.size(48.dp), tint = QrColors.Danger)
+        Text(title, fontSize = 20.sp, color = QrColors.Text, textAlign = TextAlign.Center)
+        Text(text, color = QrColors.Muted, fontSize = 15.sp, textAlign = TextAlign.Center)
+        MainButton(action, onClick = onAction)
+        if (onBack != null) TextButton(onBack) { Text(stringResource(com.zirakusa.familia.R.string.familia_state_back), color = QrColors.Text) }
+    }
 
 /** «Escaneo continuo»: the last code, for a few seconds. A tap shows it. */
 @Composable fun QuickNote(state: QrState, e: Entry, modifier: Modifier) {

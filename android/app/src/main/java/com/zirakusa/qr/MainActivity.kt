@@ -71,7 +71,8 @@ class MainActivity : ComponentActivity() {
         McpMode.onChanged = { state.reload() }
         McpMode.load(this)
         val actions = AppActions(
-            camera = { modifier, active, torch -> CameraView(modifier, active, torch, state.barcodes, state.frontCamera) { found(it, Source.CAMERA) } },
+            camera = { modifier, active, torch -> CameraView(modifier, active, torch, state.barcodes, state.frontCamera, state.cameraAttempt,
+                { state.cameraFailed = true }) { found(it, Source.CAMERA) } },
             askCamera = { camera.launch(Manifest.permission.CAMERA) },
             pickImage = { picture.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
             open = openers::open, copy = { openers.copy(it) }, share = openers::share, saveImage = openers::saveImage,
@@ -193,7 +194,8 @@ class MainActivity : ComponentActivity() {
                 Codes.readPixels(pixels, bitmap.width, bitmap.height, state.barcodes).also { bitmap.recycle() }
             }.getOrNull()
         }
-        if (read != null) found(read, Source.IMAGE) else Toast.makeText(this@MainActivity, R.string.no_code, Toast.LENGTH_LONG).show()
+        state.noCodeInImage = read == null
+        if (read != null) found(read, Source.IMAGE)
     }
 
 

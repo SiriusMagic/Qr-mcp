@@ -20,6 +20,8 @@ import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -46,6 +48,8 @@ import com.zirakusa.qr.data.Filter
 import com.zirakusa.qr.data.Source
 import com.zirakusa.qr.ui.AppActions
 import com.zirakusa.qr.ui.QrState
+import com.zirakusa.qr.ui.Tab
+import com.zirakusa.familia.ui.FamiliaEmptyState
 import com.zirakusa.qr.ui.theme.QrColors
 import java.time.Instant
 import java.time.ZoneId
@@ -81,9 +85,13 @@ import java.time.format.FormatStyle
         Segmented(listOf(R.string.f_all, R.string.f_scanned, R.string.f_created, R.string.f_favorites).map { stringResource(it) },
             state.filter.ordinal, Modifier.fillMaxWidth().padding(vertical = 12.dp)) { state.filter = Filter.entries[it] }
         val items = state.visible
-        if (items.isEmpty()) Text(stringResource(if (state.items.isEmpty()) R.string.history_empty else R.string.nothing_found),
-            Modifier.padding(24.dp).align(Alignment.CenterHorizontally), color = QrColors.Muted, fontSize = 16.sp)
-        LazyColumn(contentPadding = PaddingValues(bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        // Nothing yet: what goes here and how to start; nothing that matches: how to see everything again.
+        if (items.isEmpty() && state.items.isEmpty()) FamiliaEmptyState(Icons.Outlined.QrCodeScanner, stringResource(R.string.history_empty_title),
+            stringResource(R.string.history_empty), Modifier.weight(1f).padding(bottom = 96.dp), stringResource(R.string.tab_scan)) { state.tab = Tab.SCAN }
+        else if (items.isEmpty()) FamiliaEmptyState(Icons.Outlined.SearchOff, stringResource(R.string.nothing_found),
+            stringResource(R.string.nothing_found_text), Modifier.weight(1f).padding(bottom = 96.dp), stringResource(R.string.show_all)) {
+            state.query = ""; state.filter = Filter.ALL }
+        else LazyColumn(contentPadding = PaddingValues(bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items(items, key = { it.id }) { HistoryRow(it, zone) { state.show(it) } }
         }
     }

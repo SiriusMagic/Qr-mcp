@@ -19,6 +19,8 @@ import androidx.compose.material.icons.outlined.Cameraswitch
 import androidx.compose.material.icons.outlined.FlashlightOff
 import androidx.compose.material.icons.outlined.FlashlightOn
 import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.ImageNotSupported
+import androidx.compose.material.icons.outlined.NoPhotography
 import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
@@ -46,12 +48,17 @@ import com.zirakusa.qr.ui.theme.QrColors
  * («Confirmar escaneos manualmente») replaces the tools; «Escaneo continuo» notes each code on top.
  */
 @Composable fun ScanScreen(state: QrState, actions: AppActions) = Box(Modifier.fillMaxSize().background(Color.Black)) {
-    if (state.cameraAllowed) {
+    if (state.cameraAllowed && !state.cameraFailed) {
         actions.camera(Modifier.fillMaxSize(), state.page == Page.MAIN && state.pending == null, state.torch)
         Frame(Modifier.align(Alignment.Center))
-        Text(stringResource(R.string.scan_hint), Modifier.align(Alignment.Center).padding(top = 330.dp).clip(CircleShape)
+        if (!state.noCodeInImage) Text(stringResource(R.string.scan_hint), Modifier.align(Alignment.Center).padding(top = 330.dp).clip(CircleShape)
             .background(Color(0x99000000)).padding(horizontal = 18.dp, vertical = 8.dp), color = Color.White, fontSize = 15.sp)
-    } else Column(Modifier.align(Alignment.Center).padding(24.dp).clip(RoundedCornerShape(28.dp)).background(QrColors.Card).padding(24.dp),
+    } else if (state.noCodeInImage) Unit                                   // the card below says what happened
+    // The camera would not open: say so, with Reintentar («Desde imagen» still works below).
+    else if (state.cameraAllowed) ScanProblem(Icons.Outlined.NoPhotography, stringResource(R.string.camera_failed_title),
+        stringResource(R.string.camera_failed_text), stringResource(com.zirakusa.familia.R.string.familia_state_retry), state::retryCamera,
+        Modifier.align(Alignment.Center))
+    else Column(Modifier.align(Alignment.Center).padding(24.dp).clip(RoundedCornerShape(28.dp)).background(QrColors.Card).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Icon(Icons.Outlined.PhotoCamera, null, Modifier.size(48.dp), tint = QrColors.AccentText)
         Text(stringResource(R.string.camera_title), fontSize = 20.sp, color = QrColors.Text)
@@ -72,6 +79,10 @@ import com.zirakusa.qr.ui.theme.QrColors
         Tool(Icons.Outlined.Image, stringResource(R.string.from_image), false, actions.pickImage)
     }
     state.quick?.let { QuickNote(state, it, Modifier.align(Alignment.TopCenter)) }
+    // «Desde imagen» found no code: say so, with another picture or Volver (never only a toast).
+    if (state.noCodeInImage) ScanProblem(Icons.Outlined.ImageNotSupported, stringResource(R.string.no_code), stringResource(R.string.no_code_text),
+        stringResource(R.string.pick_other_image), { state.noCodeInImage = false; actions.pickImage() }, Modifier.align(Alignment.Center)) {
+        state.noCodeInImage = false }
 }
 
 @Composable fun Tool(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, on: Boolean, onClick: () -> Unit) =

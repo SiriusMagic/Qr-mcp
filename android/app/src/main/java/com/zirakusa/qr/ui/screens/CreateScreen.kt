@@ -77,7 +77,11 @@ import com.zirakusa.qr.ui.theme.QrColors
             when {
                 text != null && bar == null -> QrImage(text, side = 200.dp)
                 text != null && bar != null -> BarImage(text, bar, Modifier.fillMaxWidth())
-                else -> Text(stringResource(if (bar == null) problemText(state.problem) else barProblemText(state.barProblem, bar)), Modifier.padding(24.dp),
+                else -> Text(stringResource(when {
+                    state.problemUnderField -> R.string.p_fix_field                 // already said under its field
+                    bar == null -> problemText(state.problem)
+                    else -> barProblemText(state.barProblem, bar)
+                }), Modifier.padding(24.dp),
                     color = QrColors.Muted, fontSize = 15.sp, textAlign = TextAlign.Center)
             }
         }
